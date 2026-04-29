@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Fish Monitoring System - Agadir Port</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Top Alert Banner -->
+    <div id="alertBanner" class="top-banner">
+      <i class="fas fa-circle-notch fa-spin banner-icon"></i>
+      <span id="bannerText">Initializing monitoring stream...</span>
+    </div>
+
+    <!-- Header -->
+    <header class="header-card">
+      <div class="header-brand">
+        <div class="logo-ring">
+          <i class="fas fa-fish"></i>
+        </div>
+        <div class="header-text">
+          <div class="header-eyebrow">
+            <i class="fas fa-anchor"></i>
+            Agadir Port Cold Chain Intelligence
+          </div>
+          <h1>Smart Fish Monitoring System</h1>
+          <p>Real-time Cold Chain & Quality Tracking for Fresh Seafood</p>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div id="liveStatus" class="status-pill">
+          <span class="live-dot"></span>
+          <span id="liveStatusText">CONNECTING</span>
+        </div>
+        <div class="timestamp-pill">
+          <i class="far fa-clock"></i>
+          <div>
+            <span class="ts-label">Last Update</span>
+            <strong id="lastUpdate">Waiting for data...</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="row row-kpis">
+      <article id="temperatureCard" class="kpi-card">
+        <div class="kpi-icon-wrap temp-icon">
+          <i class="fas fa-temperature-half"></i>
+        </div>
+        <div class="kpi-content">
+          <p class="kpi-label">Temperature</p>
+          <h2 id="temperatureValue" class="kpi-value">--</h2>
+          <div id="temperatureStatus" class="kpi-subtext">No reading yet</div>
+        </div>
+        <div class="kpi-trend">
+          <i class="fas fa-chart-line"></i>
+        </div>
+      </article>
+
+      <article id="humidityCard" class="kpi-card">
+        <div class="kpi-icon-wrap humidity-icon">
+          <i class="fas fa-droplet"></i>
+        </div>
+        <div class="kpi-content">
+          <p class="kpi-label">Humidity</p>
+          <h2 id="humidityValue" class="kpi-value">--</h2>
+          <div class="kpi-subtext">Relative humidity</div>
+        </div>
+        <div class="kpi-trend">
+          <i class="fas fa-chart-line"></i>
+        </div>
+      </article>
+
+      <article id="gasCard" class="kpi-card">
+        <div class="kpi-icon-wrap gas-icon">
+          <i class="fas fa-wind"></i>
+        </div>
+        <div class="kpi-content">
+          <p class="kpi-label">Gas Level (ADC)</p>
+          <h2 id="gasValue" class="kpi-value">--</h2>
+          <div id="gasStatus" class="kpi-subtext">Sensor baseline pending</div>
+        </div>
+        <div class="kpi-trend">
+          <i class="fas fa-chart-line"></i>
+        </div>
+      </article>
+
+      <article id="gradeCard" class="kpi-card">
+        <div class="kpi-icon-wrap grade-icon">
+          <i class="fas fa-award"></i>
+        </div>
+        <div class="kpi-content">
+          <p class="kpi-label">Quality Grade</p>
+          <h2 id="gradeValue" class="kpi-value">--</h2>
+          <div id="gradeStatus" class="kpi-subtext">Classification pending</div>
+        </div>
+        <div class="kpi-trend">
+          <i class="fas fa-chart-pie"></i>
+        </div>
+      </article>
+
+      <article id="alertCard" class="kpi-card">
+        <div class="kpi-icon-wrap alert-icon">
+          <i class="fas fa-triangle-exclamation"></i>
+        </div>
+        <div class="kpi-content">
+          <p class="kpi-label">Cold Chain Alert</p>
+          <h2 id="alertValue" class="kpi-value">--</h2>
+          <div id="alertStatus" class="kpi-subtext">Monitoring thresholds</div>
+        </div>
+        <div class="kpi-trend">
+          <i class="fas fa-bell"></i>
+        </div>
+      </article>
+
+      <article id="batchCard" class="kpi-card">
+        <div class="kpi-icon-wrap batch-icon">
+          <i class="fas fa-barcode"></i>
+        </div>
+        <div class="kpi-content">
+          <p class="kpi-label">Batch ID</p>
+          <h2 id="batchValue" class="kpi-value">--</h2>
+          <div class="kpi-subtext">Latest shipment</div>
+        </div>
+        <div class="kpi-trend">
+          <i class="fas fa-box-open"></i>
+        </div>
+      </article>
+    </section>
+
+    <!-- Charts Row 1 -->
+    <section class="row row-double">
+      <article class="panel">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <div class="panel-icon temp-icon">
+              <i class="fas fa-temperature-half"></i>
+            </div>
+            <div>
+              <h3 class="panel-title">Temperature Over Time</h3>
+              <div class="panel-meta">Last 20 readings — cold chain monitoring</div>
+            </div>
+          </div>
+          <div class="panel-badge">
+            <i class="fas fa-wave-square"></i> Live
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="temperatureChart"></canvas>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <div class="panel-icon gas-icon">
+              <i class="fas fa-wind"></i>
+            </div>
+            <div>
+              <h3 class="panel-title">Gas ADC Over Time</h3>
+              <div class="panel-meta">Danger threshold at 2800 ADC</div>
+            </div>
+          </div>
+          <div class="panel-badge">
+            <i class="fas fa-wave-square"></i> Live
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="gasChart"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <!-- Charts Row 2 -->
+    <section class="row row-double">
+      <article class="panel panel-map">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <div class="panel-icon map-icon">
+              <i class="fas fa-location-dot"></i>
+            </div>
+            <div>
+              <h3 class="panel-title">Live GPS Position</h3>
+              <div class="panel-meta">Agadir Port, Morocco</div>
+            </div>
+          </div>
+          <div class="panel-badge">
+            <i class="fas fa-satellite-dish"></i> Tracking
+          </div>
+        </div>
+        <div id="map"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <div class="panel-icon grade-icon">
+              <i class="fas fa-chart-pie"></i>
+            </div>
+            <div>
+              <h3 class="panel-title">Grade Distribution</h3>
+              <div class="panel-meta">All batch quality classifications</div>
+            </div>
+          </div>
+        </div>
+        <div class="chart-wrap chart-wrap-pie">
+          <canvas id="gradeChart"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <!-- Alert Log Table -->
+    <section class="panel panel-table">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <div class="panel-icon log-icon">
+            <i class="fas fa-clipboard-list"></i>
+          </div>
+          <div>
+            <h3 class="panel-title">Alert Log Table</h3>
+            <div class="panel-meta">10 most recent readings with quality status</div>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn-export" onclick="exportTableToCSV()">
+            <i class="fas fa-download"></i> Export CSV
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><i class="far fa-calendar-alt"></i> Timestamp</th>
+              <th><i class="fas fa-barcode"></i> Batch ID</th>
+              <th><i class="fas fa-temperature-half"></i> Temperature</th>
+              <th><i class="fas fa-wind"></i> Gas ADC</th>
+              <th><i class="fas fa-award"></i> Grade</th>
+              <th><i class="fas fa-triangle-exclamation"></i> Alert</th>
+            </tr>
+          </thead>
+          <tbody id="logTableBody">
+            <tr>
+              <td colspan="6" class="empty-state">
+                <div class="empty-illustration">
+                  <i class="fas fa-fish"></i>
+                </div>
+                <p>Waiting for realtime readings from Firebase...</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+      <div class="footer-left">
+        <i class="fas fa-fish"></i>
+        <span>Smart Fish Monitoring System</span>
+      </div>
+      
+      <div class="footer-right">
+        <span>Agadir Port Cold Chain Intelligence</span>
+        <i class="fas fa-anchor"></i>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-database-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

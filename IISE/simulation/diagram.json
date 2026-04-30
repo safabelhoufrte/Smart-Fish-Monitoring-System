@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "author": "Fish Monitoring",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp32",
+      "top": 211.2,
+      "left": 168.04,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 25.6,
+      "left": -138.4,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-gnd", "id": "gnd1", "top": 9.6, "left": -211.8, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc1", "top": -37.64, "left": -172.8, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 19.5,
+      "left": -331.8,
+      "attrs": { "temperature": "30.2", "humidity": "70.5" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 104.3, "left": 470.2, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc2", "top": 115.96, "left": 585.6, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 524.4,
+      "left": -73,
+      "attrs": { "color": "green" }
+    },
+    { "type": "wokwi-led", "id": "led2", "top": 524.4, "left": 61.4, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 453.6,
+      "left": -238.2,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 456,
+      "left": -48.55,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 475.2,
+      "left": 95.45,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-gnd", "id": "gnd2", "top": 595.2, "left": -77.4, "attrs": {} },
+    { "type": "wokwi-gnd", "id": "gnd3", "top": 585.6, "left": 66.6, "attrs": {} },
+    { "type": "wokwi-gnd", "id": "gnd4", "top": 595.2, "left": -221.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "lcd1:GND", "gnd1:GND", "black", [ "h-48", "v-57.6", "h0" ] ],
+    [ "lcd1:VCC", "vcc1:VCC", "red", [ "h0" ] ],
+    [ "esp32:21", "lcd1:SDA", "green", [ "h57.6", "v-124.8", "h-480", "v-86.4" ] ],
+    [ "lcd1:SCL", "esp32:22", "cyan", [ "h-67.2", "v134.7", "h499.2", "v38.4" ] ],
+    [ "dht1:GND", "esp32:CMD", "black", [ "v0" ] ],
+    [ "dht1:SDA", "esp32:13", "magenta", [ "v0" ] ],
+    [ "dht1:VCC", "esp32:3V3", "red", [ "v0" ] ],
+    [ "esp32:GND.2", "pot1:GND", "black", [ "v-38.4", "h230.4" ] ],
+    [ "pot1:VCC", "vcc2:VCC", "red", [ "v38.4", "h66.4" ] ],
+    [ "led1:A", "r1:2", "red", [ "v57.6", "h57.6" ] ],
+    [ "esp32:25", "r1:1", "red", [ "v0", "h-201.45" ] ],
+    [ "r2:2", "led2:A", "red", [ "h0", "v75.6", "h-28.8" ] ],
+    [ "esp32:26", "r2:1", "red", [ "h0" ] ],
+    [ "gnd2:GND", "led1:C", "black", [ "v0" ] ],
+    [ "led2:C", "gnd3:GND", "black", [ "v0" ] ],
+    [ "bz1:2", "esp32:27", "red", [ "v0" ] ],
+    [ "bz1:1", "gnd4:GND", "black", [ "v0" ] ],
+    [ "pot1:SIG", "esp32:34", "blue", [ "v19.2", "h-374.8", "v76.8" ] ]
+  ],
+  "dependencies": {}
+}

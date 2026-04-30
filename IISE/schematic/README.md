@@ -23,3 +23,4 @@
 | D27 | Buzzer (+) |
 | 3V3 | All VCC |
 | GND | All GND |
+<img width="1337" height="948" alt="image" src="https://github.com/user-attachments/assets/230dd5d9-6e20-4fd2-996c-8bfe0c2c5bd9" />
